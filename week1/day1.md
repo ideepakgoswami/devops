@@ -25,6 +25,15 @@ CD can refer to two related practices:
 
 ## 3. 7 server commands
 
+These seven commands help us identify the current user, understand the server and Linux distribution, check how long the system has been running, and inspect disk and memory usage. They are useful for basic server checks and troubleshooting.
+
+1. **`whoami` — User information:** Displays the username of the currently logged-in user.
+2. **`hostname` — Server name:** Displays the hostname of the machine. It helps identify which server we are connected to.
+3. **`uname -a` — Kernel information:** Displays system and kernel details, such as the kernel name, hostname, kernel release, version and hardware architecture.
+4. **`head -4 /etc/os-release` — Linux distribution information:** Displays the first four lines of the OS release file, which contains information about the Linux distribution and its version.
+5. **`uptime` — System running time:** Shows how long the system or server has been running since its last boot or restart. It also displays logged-in users and load averages.
+6. **`df -h` — Disk information:** Shows filesystem disk space, including used and available space, in a human-readable format.
+7. **`free -h` — Memory information:** Displays RAM and swap memory information, including total, used and available memory, in a human-readable format.
 
 ## 4. Linux folder tree
 
@@ -139,29 +148,11 @@ A pipeline does not have to use all these tools. The tools depend on the project
 - CI continuously integrates and validates code changes.
 - Continuous Delivery keeps software ready for release; Continuous Deployment releases validated changes automatically.
 - Linux starts its directory hierarchy at `/`.
-- Server commands help check uptime, disk, memory, processes, services, logs and networking.
+- These seven server commands help identify the logged-in user, hostname, kernel, Linux distribution, uptime, disk space and memory.
 - A pipeline automates the journey from a code change to deployment and monitoring.
 
 ## Practice tasks
 
-Try these on a Linux VM or lab machine:
+On your Linux VM or lab machine, try each of the seven commands and note what information it displays. Then explore the root directory, configuration directory and system logs directory.
 
-```bash
-uptime
-df -h
-free -h
-top
-systemctl status ssh
-journalctl -u ssh -n 20
-ip addr
-```
-
-Explore the Linux directory structure:
-
-```bash
-ls /
-ls /etc
-ls /var/log
-```
-
-**Learning goal:** Be able to explain what each command checks and when you would use it while troubleshooting a Linux server.
+**Learning goal:** Be able to explain what each command tells you and when you would use it during a basic server check.
