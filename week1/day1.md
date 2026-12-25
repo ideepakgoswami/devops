@@ -25,8 +25,6 @@ CD can refer to two related practices:
 
 ## 3. 7 server commands
 
-These seven commands help us identify the current user, understand the server and Linux distribution, check how long the system has been running, and inspect disk and memory usage. They are useful for basic server checks and troubleshooting.
-
 1. **`whoami` — User information:** Displays the username of the currently logged-in user.
 2. **`hostname` — Server name:** Displays the hostname of the machine. It helps identify which server we are connected to.
 3. **`uname -a` — Kernel information:** Displays system and kernel details, such as the kernel name, hostname, kernel release, version and hardware architecture.
@@ -34,56 +32,15 @@ These seven commands help us identify the current user, understand the server an
 5. **`uptime` — System running time:** Shows how long the system or server has been running since its last boot or restart. It also displays logged-in users and load averages.
 6. **`df -h` — Disk information:** Shows filesystem disk space, including used and available space, in a human-readable format.
 7. **`free -h` — Memory information:** Displays RAM and swap memory information, including total, used and available memory, in a human-readable format.
+   <img width="1784" height="716" alt="image" src="https://github.com/user-attachments/assets/29a73bed-20f5-40d9-815d-196bcc5de5ed" />
 
 ## 4. Linux folder tree
 
-Linux uses a single directory hierarchy that starts from the root directory `/`.
-
-Unlike Windows, Linux does not normally organise its filesystem using drive letters such as `C:` and `D:`. Different disks and partitions can be mounted at directories within the same hierarchy.
-
-A simplified Linux directory tree:
-
-```text
-/
-├── bin       - Essential user commands
-├── boot      - Boot-related files, such as kernel images
-├── dev       - Device files
-├── etc       - System configuration files
-├── home      - Personal directories of regular users
-├── lib       - Essential shared libraries and kernel modules
-├── media     - Mount points for removable media
-├── mnt       - Temporary mount point
-├── opt       - Optional or third-party application software
-├── proc      - Virtual filesystem with process and kernel information
-├── root      - Home directory of the root user
-├── run       - Runtime data since the system started
-├── sbin      - System administration commands
-├── srv       - Data served by system services
-├── sys       - Virtual filesystem with device and kernel information
-├── tmp       - Temporary files
-├── usr       - Applications, utilities and shared data
-└── var       - Variable data such as logs, caches and spool files
-```
-
-### Important directories
-
-| Directory | What it is used for |
-|---|---|
-| `/etc` | Configuration files |
-| `/var/log` | System and application logs |
-| `/home` | Regular users' personal files |
-| `/root` | Root user's home directory |
-| `/tmp` | Temporary files |
-| `/boot` | Boot-related files |
-| `/var` | Data that changes while the system runs |
-
-The exact contents can differ between distributions. On modern Linux systems, some directories such as `/bin` and `/sbin` may be symbolic links to directories under `/usr`.
+<img width="892" height="358" alt="Screenshot 2026-12-25 at 11 27 28 PM" src="https://github.com/user-attachments/assets/5db35820-a87f-4b00-bd41-033c82c489c9" />
 
 ## 5. What is a DevOps pipeline?
 
 A DevOps pipeline is an automated sequence of steps that takes a code change and moves it towards a release or deployment.
-
-A simple example:
 
 ```text
 Developer writes code
@@ -118,41 +75,3 @@ Monitor application
         v
 Feedback and improvements
 ```
-
-### Common pipeline stages
-
-1. **Source:** Developer pushes code to a Git repository.
-2. **Build:** The application is compiled or packaged.
-3. **Test:** Automated tests check whether the code works as expected.
-4. **Package:** A release artifact or container image is prepared.
-5. **Deploy:** The application is released to staging or production.
-6. **Monitor:** Logs, metrics and alerts help identify issues.
-7. **Feedback:** Findings are used to improve the next development cycle.
-
-### Example tools used in a pipeline
-
-| Stage | Example tools |
-|---|---|
-| Source control | Git, GitHub |
-| CI/CD automation | GitHub Actions, Jenkins |
-| Containers | Docker |
-| Container orchestration | Kubernetes |
-| Infrastructure as Code | Terraform |
-| Monitoring | Prometheus, Grafana |
-
-A pipeline does not have to use all these tools. The tools depend on the project's requirements.
-
-## Day 1 — Key takeaways
-
-- DevOps brings development and operations closer through collaboration and automation.
-- CI continuously integrates and validates code changes.
-- Continuous Delivery keeps software ready for release; Continuous Deployment releases validated changes automatically.
-- Linux starts its directory hierarchy at `/`.
-- These seven server commands help identify the logged-in user, hostname, kernel, Linux distribution, uptime, disk space and memory.
-- A pipeline automates the journey from a code change to deployment and monitoring.
-
-## Practice tasks
-
-On your Linux VM or lab machine, try each of the seven commands and note what information it displays. Then explore the root directory, configuration directory and system logs directory.
-
-**Learning goal:** Be able to explain what each command tells you and when you would use it during a basic server check.
